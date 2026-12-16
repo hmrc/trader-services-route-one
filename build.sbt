@@ -15,7 +15,7 @@ lazy val scoverageSettings = {
 ThisBuild / majorVersion := 0
 ThisBuild / scalaVersion := "3.3.7"
 
-val bootstrapVersion = "10.7.0"
+val bootstrapVersion = "10.10.0"
 
 lazy val compileDeps = Seq(
   ws,
