@@ -204,6 +204,9 @@ class CreateUpdateCaseControllerISpec
           .post(jsonPayload.take(13))(jsonBodyWritable)
           .futureValue
 
+        val errorMessage =
+          "Could not parse payload due to Unexpected end-of-input in field name\n at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 2, column: 12]."
+
         result.status shouldBe 400
         result.json.as[JsObject] should (
           haveProperty[String]("correlationId", be(correlationId)) and
@@ -212,9 +215,7 @@ class CreateUpdateCaseControllerISpec
               haveProperty[String]("errorCode", be("ERROR_UNKNOWN")) and
                 haveProperty[String](
                   "errorMessage",
-                  be(
-                    "Could not parse payload due to Unexpected end-of-input in field name\n at [Source: (String)\"{\n  \"entryDet\"; line: 2, column: 12]."
-                  )
+                  be(errorMessage)
                 )
             )
         )
@@ -229,9 +230,7 @@ class CreateUpdateCaseControllerISpec
             wireMockBaseUrlAsString,
             ApiError(
               "ERROR_UNKNOWN",
-              Some(
-                "Could not parse payload due to Unexpected end-of-input in field name\n at [Source: (String)\"{\n  \"entryDet\"; line: 2, column: 12]."
-              )
+              Some(errorMessage)
             )
           ) ++ Json.obj("duplicate" -> false)
         )
@@ -698,7 +697,7 @@ class CreateUpdateCaseControllerISpec
           .futureValue
 
         val errorMessage =
-          "Could not parse payload due to Unexpected end-of-input in field name\n at [Source: (String)\"{\n  \"caseReferenceNum\"; line: 2, column: 20]."
+          "Could not parse payload due to Unexpected end-of-input in field name\n at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 2, column: 20]."
 
         result.status shouldBe 400
         result.json.as[JsObject] should (
